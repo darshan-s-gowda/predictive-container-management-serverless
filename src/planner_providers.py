@@ -211,6 +211,8 @@ class OllamaProvider(BasePlannerProvider):
                 {"role": "user", "content": user_prompt},
             ],
             "stream": False,
+            "think": False,
+            "format": "json",
             "options": {"temperature": 0.1, "num_predict": 300},
         }).encode()
 
@@ -223,7 +225,13 @@ class OllamaProvider(BasePlannerProvider):
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             body = json.loads(resp.read())
 
-        return body["message"]["content"]
+        text = body["message"]["content"].strip()
+        if "</think>" in text:
+            text = text.split("</think>", 1)[-1].strip()
+        if text.startswith("```"):
+            lines = [ln for ln in text.splitlines() if not ln.strip().startswith("```")]
+            text = "\n".join(lines).strip()
+        return text
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+config,planner_model,steps,mean_sim_latency_ms,sla_viol_rate_pct,mean_warm_containers,mean_energy_proxy,planner_calls,fallback_rate_pct,shield_overrides,mean_planner_ms
+E3_LocalRule,rules_v1,30,2532.61,33.33,8.87,7.819,29,0.0,11,0.1
+E3_Qwen3_0.6b,qwen3:0.6b,30,2549.94,33.33,12.63,10.832,29,0.0,16,3153.2
+E6_LocalRule,rules_v1,30,2632.26,33.33,5.83,5.392,29,0.0,9,0.1
+E6_Qwen3_0.6b,qwen3:0.6b,30,2632.26,33.33,5.83,5.392,29,3.4,9,5073.0

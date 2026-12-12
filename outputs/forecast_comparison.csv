@@ -1,0 +1,6 @@
+model,n_eval,MAE,RMSE,WAPE_pct,Bias,peak_threshold_train_p90,n_peak_buckets,Peak_MAE,Peak_Underprediction_pct,inference_ms_per_step
+Constant-Mean (train),605,347.84,633.36,90.37,125.2,1056.0,29,1939.53,100.0,0.0
+Persistence (t-1),605,153.31,380.13,39.83,-0.25,1056.0,29,832.03,65.52,0.0001
+Original TFT,605,227.08,638.04,59.0,-144.04,1056.0,29,2171.53,100.0,0.0
+Log-Transformed TFT,605,182.77,489.96,47.49,-87.52,1056.0,29,1612.93,96.55,0.0
+Hybrid Blend (alpha=0.7 LogTFT),605,165.36,414.91,42.96,-61.34,1056.0,29,1269.64,100.0,0.0001

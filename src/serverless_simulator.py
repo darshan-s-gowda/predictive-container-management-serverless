@@ -214,6 +214,8 @@ class ServerlessSimulator:
         )
 
         previous_observed_load = first.actual_invocations
+        previous_cold_proxy = first.cold_start_proxy
+        steps_since_scale = 0
 
         # Subsequent buckets: observe previous state, forecast next load,
         # choose action, then apply it to the upcoming bucket.
@@ -230,12 +232,15 @@ class ServerlessSimulator:
 
             obs = {
                 "time_idx": i - 1,
+                "episode_len": n,
                 "actual_invocations": previous_observed_load,
                 "predicted_invocations": float(predicted[i]),
                 "warm_containers": warm,
                 "sla_ms": self.sla_ms,
                 "latency_ms": previous_latency,
                 "energy_proxy": previous_energy,
+                "cold_start_proxy": previous_cold_proxy,
+                "steps_since_scale": steps_since_scale,
             }
 
             action = policy_fn(obs)
@@ -247,6 +252,11 @@ class ServerlessSimulator:
             )
 
             previous_observed_load = metrics.actual_invocations
+            previous_cold_proxy = metrics.cold_start_proxy
+            if action in ("NO_OP", "REUSE"):
+                steps_since_scale += 1
+            else:
+                steps_since_scale = 0
 
         return self.history
 

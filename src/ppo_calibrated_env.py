@@ -83,6 +83,49 @@ N_ACTIONS: int = len(ACTION_MAP)
 OBS_DIM: int = 11
 
 
+def build_ppo_observation(
+    prev_load: float,
+    next_forecast: float,
+    warm: int,
+    latency: float,
+    energy: float,
+    cold_proxy: float,
+    step_idx: int = 0,
+    episode_len: int = 1,
+    steps_since_scale: int = 0,
+    sla_ms: float = SLA_MS,
+    max_containers: int = 50,
+) -> np.ndarray:
+    """
+    Canonical 11-dimensional PPO observation vector.
+    Shared by CalibratedServerlessEnv, end_to_end_evaluation.py,
+    decision_engine.py, run_experiment_matrix.py, and ShopPulse orchestrator.
+    """
+    capacity = float(warm) * float(CAPACITY_PER_CONTAINER)
+    utilisation = float(prev_load) / max(capacity, 1.0)
+    headroom = (capacity - float(prev_load)) / LOAD_NORM
+    sla_risk = float(np.clip(float(latency) / float(sla_ms) - 1.0, -1.0, 1.0))
+    time_in_ep = float(step_idx) / max(int(episode_len) - 1, 1)
+    cooldown_n = min(float(steps_since_scale), COOLDOWN_NORM) / COOLDOWN_NORM
+
+    return np.array(
+        [
+            float(prev_load) / LOAD_NORM,
+            float(next_forecast) / LOAD_NORM,
+            float(warm) / float(max_containers),
+            float(np.clip(utilisation, 0.0, 3.0)),
+            float(latency) / float(sla_ms),
+            sla_risk,
+            float(energy) / ENERGY_NORM,
+            float(np.clip(cold_proxy, 0.0, 1.0)),
+            float(np.clip(headroom, -3.0, 3.0)),
+            float(np.clip(time_in_ep, 0.0, 1.0)),
+            float(np.clip(cooldown_n, 0.0, 1.0)),
+        ],
+        dtype=np.float32,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Workload helpers
 # ---------------------------------------------------------------------------
@@ -243,6 +286,7 @@ class CalibratedServerlessEnv(gym.Env):
         episodes: list[tuple[np.ndarray, np.ndarray]],
         sla_ms: float = SLA_MS,
         seed: Optional[int] = None,
+        reward_weights: Optional[dict] = None,
     ):
         super().__init__()
 
@@ -253,6 +297,13 @@ class CalibratedServerlessEnv(gym.Env):
         self.sla_ms = float(sla_ms)
         self._master_seed = seed if seed is not None else 42
         self._rng = np.random.default_rng(self._master_seed)
+        if reward_weights:
+            self.W_SLA = float(reward_weights.get("W_SLA", self.W_SLA))
+            self.W_LAT = float(reward_weights.get("W_LAT", self.W_LAT))
+            self.W_EN = float(reward_weights.get("W_EN", self.W_EN))
+            self.W_COLD = float(reward_weights.get("W_COLD", self.W_COLD))
+            self.W_WASTE = float(reward_weights.get("W_WASTE", self.W_WASTE))
+            self.W_OSC = float(reward_weights.get("W_OSC", self.W_OSC))
 
         self.action_space = spaces.Discrete(N_ACTIONS)
         self.observation_space = spaces.Box(
@@ -293,26 +344,18 @@ class CalibratedServerlessEnv(gym.Env):
         energy: float,
         cold_proxy: float,
     ) -> np.ndarray:
-        capacity = warm * CAPACITY_PER_CONTAINER
-        utilisation = prev_load / max(capacity, 1.0)
-        headroom = (capacity - prev_load) / LOAD_NORM
-        sla_risk = float(np.clip(latency / self.sla_ms - 1.0, -1.0, 1.0))
-
-        return np.array(
-            [
-                prev_load / LOAD_NORM,
-                next_forecast / LOAD_NORM,
-                warm / float(50),                # 50 = max_containers
-                float(np.clip(utilisation, 0.0, 3.0)),
-                latency / self.sla_ms,
-                sla_risk,
-                energy / ENERGY_NORM,
-                float(np.clip(cold_proxy, 0.0, 1.0)),
-                float(np.clip(headroom, -3.0, 3.0)),
-                self._ep_idx / max(self._ep_len - 1, 1),
-                min(self._steps_since_scale, COOLDOWN_NORM) / COOLDOWN_NORM,
-            ],
-            dtype=np.float32,
+        return build_ppo_observation(
+            prev_load=prev_load,
+            next_forecast=next_forecast,
+            warm=warm,
+            latency=latency,
+            energy=energy,
+            cold_proxy=cold_proxy,
+            step_idx=self._ep_idx,
+            episode_len=self._ep_len,
+            steps_since_scale=self._steps_since_scale,
+            sla_ms=self.sla_ms,
+            max_containers=50,
         )
 
     def _compute_reward(

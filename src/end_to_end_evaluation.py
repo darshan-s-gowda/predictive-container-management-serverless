@@ -578,54 +578,27 @@ def main():
 
     def ppo_calibrated_action(obs: dict) -> str:
         """
-        Convert the simulator obs dict to the 11-dim PPO observation vector
-        and query the calibrated PPO policy. Returns a simulator action string.
-
-        Observation vector layout (must match ppo_calibrated_env.py exactly):
-          0  prev_load_norm         / LOAD_NORM (50)
-          1  next_forecast_norm     / LOAD_NORM
-          2  warm_containers_norm   / 50
-          3  utilisation            load / max(capacity, 1)
-          4  latency_norm           latency / SLA_MS
-          5  sla_risk               clip(latency/SLA_MS - 1, -1, 1)
-          6  energy_norm            energy / ENERGY_NORM (10)
-          7  cold_start_proxy       0.0 (not available in this obs dict)
-          8  headroom_norm          (capacity - load) / LOAD_NORM, signed
-          9  time_in_episode_norm   0.5 (unknown mid-episode)
-         10  cooldown_norm          0.5 (unknown)
-
-        Units: same calibrated concurrency as all other policies.
+        Convert the simulator obs dict to the canonical 11-dim PPO observation vector
+        using build_ppo_observation() from ppo_calibrated_env.py and query PPO.
         """
         if _calibrated_ppo is None:
             return reactive_rule_action(obs)
 
-        LOAD_NORM = 50.0
-        ENERGY_NORM = 10.0
+        from ppo_calibrated_env import build_ppo_observation
 
-        prev_load = float(obs["actual_invocations"])
-        next_fc   = float(obs["predicted_invocations"])
-        warm      = int(obs["warm_containers"])
-        latency   = float(obs["latency_ms"])
-        energy    = float(obs["energy_proxy"])
-
-        capacity    = warm * 10.0
-        utilisation = prev_load / max(capacity, 1.0)
-        headroom    = (capacity - prev_load) / LOAD_NORM
-        sla_risk    = float(np.clip(latency / SLA_MS - 1.0, -1.0, 1.0))
-
-        obs_vec = np.array([
-            prev_load / LOAD_NORM,
-            next_fc   / LOAD_NORM,
-            warm / 50.0,
-            float(np.clip(utilisation, 0.0, 3.0)),
-            latency / SLA_MS,
-            sla_risk,
-            energy / ENERGY_NORM,
-            0.0,            # cold_start_proxy unavailable here
-            float(np.clip(headroom, -3.0, 3.0)),
-            0.5,            # time_in_episode_norm (mid-episode estimate)
-            0.5,            # cooldown_norm (unknown)
-        ], dtype=np.float32)
+        obs_vec = build_ppo_observation(
+            prev_load=float(obs["actual_invocations"]),
+            next_forecast=float(obs["predicted_invocations"]),
+            warm=int(obs["warm_containers"]),
+            latency=float(obs["latency_ms"]),
+            energy=float(obs["energy_proxy"]),
+            cold_proxy=float(obs.get("cold_start_proxy", 0.0)),
+            step_idx=int(obs.get("time_idx", 0)),
+            episode_len=int(obs.get("episode_len", 605)),
+            steps_since_scale=int(obs.get("steps_since_scale", 0)),
+            sla_ms=float(obs.get("sla_ms", SLA_MS)),
+            max_containers=50,
+        )
 
         action_int, _ = _calibrated_ppo.predict(obs_vec, deterministic=True)
         return _PPO_ACTION_MAP[int(action_int)]

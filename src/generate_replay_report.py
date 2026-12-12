@@ -47,39 +47,68 @@ def load_records(path: str) -> list[dict]:
     return records
 
 def generate_or_load(log_path: str | None) -> tuple[list[dict], str]:
-    """Return (records, path). Generate demo trace if log_path is None."""
+    """Return (records, path). Generate 5-scenario demo trace if log_path is None."""
     if log_path and os.path.exists(log_path):
         return load_records(log_path), log_path
 
-    print("[INFO] No log path given; generating 60-step demo trace …")
-    from decision_engine import DecisionEngine, _SimulatorStub
+    print("[INFO] Generating 5-scenario trace (stable_low, flash_sale, sustained_high, workload_decrease, bursty)...")
+    from decision_engine import DecisionEngine
     from planner_providers import LocalRuleProvider
     from safety_shield import SafetyShield
+    from serverless_simulator import ServerlessSimulator
 
     rng = np.random.default_rng(42)
-    # Simulate a workload: low → burst → decay → stable
-    actual = np.concatenate([
-        rng.uniform(5, 15, 15),
-        rng.uniform(40, 80, 15),
-        rng.uniform(20, 35, 15),
-        rng.uniform(8, 18, 15),
-    ]).tolist()
-    forecast = [a * rng.uniform(0.9, 1.1) for a in actual]
+    scenarios = [
+        ("stable_low",         rng.uniform(4, 10, 15)),
+        ("flash_sale_burst",   np.concatenate([rng.uniform(8, 12, 3), rng.uniform(55, 85, 9), rng.uniform(10, 15, 3)])),
+        ("sustained_high",     rng.uniform(45, 65, 15)),
+        ("workload_decrease",  np.linspace(60, 5, 15)),
+        ("bursty_oscillating", np.array([10, 55, 12, 65, 15, 70, 12, 60, 10, 50, 12, 45, 10, 15, 8], dtype=float)),
+    ]
 
-    sim     = _SimulatorStub()
+    actual = np.concatenate([s[1] for s in scenarios]).tolist()
+    forecast = [a * float(rng.uniform(0.92, 1.08)) for a in actual]
+
+    sim     = ServerlessSimulator(sla_ms=200.0, initial_warm=4, seed=42)
     planner = LocalRuleProvider()
-    shield  = SafetyShield()
+    shield  = SafetyShield(min_containers=1, max_containers=50, cooldown_steps=1)
     engine  = DecisionEngine(sim, planner, shield, run_id="demo",
                               log_dir="outputs/decision_logs")
-    engine.run_trace(actual, forecast, sla_target_ms=300.0, initial_containers=4)
+    engine.run_trace(actual, forecast, sla_target_ms=200.0, initial_containers=4)
     path = engine.log_path
     engine.close()
-    return load_records(path), path
+
+    # Save per-scenario summary CSV
+    recs = load_records(path)
+    sc_rows = []
+    idx = 0
+    for name, arr in scenarios:
+        chunk = recs[idx:idx + len(arr)]
+        idx += len(arr)
+        warms = [c["warm_containers"] for c in chunk]
+        sc_rows.append({
+            "scenario": name,
+            "steps": len(chunk),
+            "start_warm": warms[0],
+            "peak_warm": max(warms),
+            "end_warm": warms[-1],
+            "mean_latency_ms": round(float(np.mean([c["latency_ms"] for c in chunk])), 2),
+            "sla_violations": sum(1 for c in chunk if c["sla_violation"]),
+            "shield_overrides": sum(1 for c in chunk if c["shield_overridden"]),
+            "scale_down_count": sum(1 for c in chunk if c["final_action"] in ("SCALE_IN", "TERMINATE_IDLE")),
+        })
+    pd_csv = "outputs/decision_replay_scenarios.csv"
+    with open(pd_csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(sc_rows[0].keys()))
+        w.writeheader()
+        w.writerows(sc_rows)
+    print(f"[OK] Saved {pd_csv}")
+    return recs, path
 
 # ── HTML Report ───────────────────────────────────────────────────────────────
 
 def build_html(records: list[dict]) -> str:
-    SLA_MS = 300.0
+    SLA_MS = 200.0
 
     rows_html = []
     for r in records:
@@ -242,7 +271,7 @@ def build_plot(records: list[dict], png_path: str):
     # Panel 2: Latency + SLA violations
     ax = axes[1]
     ax.plot(steps, lat, color="#8e44ad", linewidth=1.5, label="Latency ms")
-    ax.axhline(300.0, color="red", linestyle="--", linewidth=1.0, label="SLA 300ms")
+    ax.axhline(200.0, color="red", linestyle="--", linewidth=1.0, label="SLA 200ms")
     sla_steps = [s for s, v in zip(steps, sla_v) if v]
     sla_lats  = [lat[i] for i, v in enumerate(sla_v) if v]
     ax.scatter(sla_steps, sla_lats, color="red", s=25, zorder=5, label="SLA violation")
@@ -284,6 +313,7 @@ def build_plot(records: list[dict], png_path: str):
                  fontsize=11, y=1.01)
     plt.tight_layout()
     plt.savefig(png_path, dpi=150, bbox_inches="tight")
+    plt.savefig(png_path.replace(".png", ".svg"), bbox_inches="tight")
     plt.close()
     print(f"[OK] Saved {png_path}")
 

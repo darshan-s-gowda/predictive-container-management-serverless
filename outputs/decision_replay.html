@@ -29,12 +29,12 @@
 <body>
 <h1>🔍 Decision Replay Viewer</h1>
 <div class="summary">
-  <b>Trace summary</b>: 60 steps &nbsp;|&nbsp;
-  SLA violations: 0 (0.0%) &nbsp;|&nbsp;
-  Avg latency: 70.0 ms &nbsp;|&nbsp;
-  Avg warm containers: 14.50<br><br>
+  <b>Trace summary</b>: 75 steps &nbsp;|&nbsp;
+  SLA violations: 9 (12.0%) &nbsp;|&nbsp;
+  Avg latency: 168.1 ms &nbsp;|&nbsp;
+  Avg warm containers: 4.11<br><br>
   <b>Action distribution:</b>
-  <ul style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><li><span style='background:#aec6cf;padding:2px 6px;border-radius:3px;'>NO_OP</span>: 40 (66.7%)</li><li><span style='background:#77dd77;padding:2px 6px;border-radius:3px;'>SCALE_OUT</span>: 20 (33.3%)</li></ul>
+  <ul style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><li><span style='background:#aec6cf;padding:2px 6px;border-radius:3px;'>NO_OP</span>: 26 (34.7%)</li><li><span style='background:#b39eb5;padding:2px 6px;border-radius:3px;'>REUSE</span>: 20 (26.7%)</li><li><span style='background:#ff6961;padding:2px 6px;border-radius:3px;'>SCALE_IN</span>: 12 (16.0%)</li><li><span style='background:#77dd77;padding:2px 6px;border-radius:3px;'>SCALE_OUT</span>: 10 (13.3%)</li><li><span style='background:#ffb347;padding:2px 6px;border-radius:3px;'>TERMINATE_IDLE</span>: 6 (8.0%)</li><li><span style='background:#fdfd96;padding:2px 6px;border-radius:3px;'>PREWARM</span>: 1 (1.3%)</li></ul>
   <p style="font-size:0.8em;color:#888;">⚠️ All metrics are SIMULATED PROXIES derived from the Azure trace workload.
   Not real cloud measurements.</p>
 </div>
@@ -46,34 +46,34 @@
 
 <div id="cards">
 
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #ffb347;">
           <div class="card-header">
             <span class="step-badge">Step 0</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>12.74</code><br>
-              Forecast:    <code>13.17</code><br>
-              Warm containers: <code>5</code><br>
-              Energy proxy: <code>4.000</code><br>
+              Actual load: <code>8.64</code><br>
+              Forecast:    <code>9.07</code><br>
+              Warm containers: <code>2</code><br>
+              Energy proxy: <code>2.030</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -82,7 +82,7 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>ac598b50-3155-49f5-abb1-c7ffc9a11e81</code></small>
+              <small><code>c36e6f52-83a6-4684-816b-a84bb71aebfa</code></small>
             </div>
           </div>
         </div>
@@ -90,110 +90,70 @@
           <div class="card-header">
             <span class="step-badge">Step 1</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>9.39</code><br>
-              Forecast:    <code>9.33</code><br>
-              Warm containers: <code>5</code><br>
-              Energy proxy: <code>4.000</code><br>
+              Actual load: <code>6.63</code><br>
+              Forecast:    <code>6.51</code><br>
+              Warm containers: <code>2</code><br>
+              Energy proxy: <code>1.939</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>a50b76e0-36d7-4a17-a134-71c062f2ea26</code></small>
+              <small><code>e5e08a46-4eac-4cda-abb9-63a9120ea5aa</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #ff6961;">
           <div class="card-header">
             <span class="step-badge">Step 2</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>13.59</code><br>
-              Forecast:    <code>13.76</code><br>
-              Warm containers: <code>5</code><br>
-              Energy proxy: <code>4.000</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>552cba83-1949-4a0d-acfd-e737b82c43d4</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 3</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 113 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>11.97</code><br>
-              Forecast:    <code>12.61</code><br>
-              Warm containers: <code>6</code><br>
-              Energy proxy: <code>4.800</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>9.15</code><br>
+              Forecast:    <code>8.84</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.256</code><br>
+              Cold-start proxy: <code>0.027</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -202,7 +162,47 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>f7c613ec-8070-45cf-90f3-883f46a0296b</code></small>
+              <small><code>db5a9a26-4440-4d9d-a5fe-9521d3535d26</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 3</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>8.18</code><br>
+              Forecast:    <code>8.42</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.241</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>1b15e5fc-e600-4045-ae7f-b395f023cde1</code></small>
             </div>
           </div>
         </div>
@@ -210,110 +210,30 @@
           <div class="card-header">
             <span class="step-badge">Step 4</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>5.94</code><br>
-              Forecast:    <code>6.10</code><br>
-              Warm containers: <code>6</code><br>
-              Energy proxy: <code>4.800</code><br>
+              Actual load: <code>4.57</code><br>
+              Forecast:    <code>4.30</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.062</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>bc5dc1fc-4f3b-43ef-909f-153c2ae53f64</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 5</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>14.76</code><br>
-              Forecast:    <code>14.91</code><br>
-              Warm containers: <code>6</code><br>
-              Energy proxy: <code>4.800</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>2cd54706-7d00-4b6c-ba46-062f05e293ca</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 6</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>12.61</code><br>
-              Forecast:    <code>12.76</code><br>
-              Warm containers: <code>7</code><br>
-              Energy proxy: <code>5.600</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -322,47 +242,127 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>389a28e4-73d7-465e-aa82-bf20c001a75c</code></small>
+              <small><code>44e9c25b-cbe7-4766-a1e5-bccb9455b69d</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
-            <span class="step-badge">Step 7</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="step-badge">Step 5</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>12.86</code><br>
-              Forecast:    <code>12.36</code><br>
-              Warm containers: <code>7</code><br>
-              Energy proxy: <code>5.600</code><br>
+              Actual load: <code>9.85</code><br>
+              Forecast:    <code>9.38</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.203</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>d167e73a-d815-4bec-a484-81bb52f172ac</code></small>
+              <small><code>88dcb3e4-1836-4092-9d63-3e8c980ca828</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 6</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>8.57</code><br>
+              Forecast:    <code>7.89</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.222</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>2ab63e93-d089-41a6-b3bd-e2949278bf01</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 7</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>8.72</code><br>
+              Forecast:    <code>9.12</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.210</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>ba36a544-1089-42ad-a335-2b01223e607d</code></small>
             </div>
           </div>
         </div>
@@ -370,70 +370,70 @@
           <div class="card-header">
             <span class="step-badge">Step 8</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>6.28</code><br>
-              Forecast:    <code>5.69</code><br>
-              Warm containers: <code>7</code><br>
-              Energy proxy: <code>5.600</code><br>
+              Actual load: <code>4.77</code><br>
+              Forecast:    <code>4.89</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.132</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>15cf297e-cf9d-4f4d-93e3-5733ac9307c9</code></small>
+              <small><code>dba050f0-f700-46fd-8996-035e9564cd57</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 9</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>9.50</code><br>
-              Forecast:    <code>9.38</code><br>
-              Warm containers: <code>8</code><br>
-              Energy proxy: <code>6.400</code><br>
+              Actual load: <code>6.70</code><br>
+              Forecast:    <code>6.92</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.147</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -442,118 +442,118 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>e4061d59-ac66-477a-b5df-f116aca0f2ec</code></small>
+              <small><code>b2575147-02ea-4029-8701-9f8cc0b37ba3</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 10</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>8.71</code><br>
-              Forecast:    <code>8.21</code><br>
-              Warm containers: <code>8</code><br>
-              Energy proxy: <code>6.400</code><br>
+              Actual load: <code>6.22</code><br>
+              Forecast:    <code>6.50</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.195</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>dfc33407-4794-4623-b6f9-62f137dd7617</code></small>
+              <small><code>d739fa9a-4576-44f5-bafb-7c206ebe01bb</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 11</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 178 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>14.27</code><br>
-              Forecast:    <code>14.01</code><br>
-              Warm containers: <code>8</code><br>
-              Energy proxy: <code>6.400</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>9.56</code><br>
+              Forecast:    <code>9.50</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.266</code><br>
+              Cold-start proxy: <code>0.068</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>963c04dc-da7f-4f8c-84b5-614b3103060a</code></small>
+              <small><code>862b0548-ad69-4289-9ef7-fabd932abc72</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 12</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>11.44</code><br>
-              Forecast:    <code>12.25</code><br>
-              Warm containers: <code>9</code><br>
-              Energy proxy: <code>7.200</code><br>
+              Actual load: <code>7.86</code><br>
+              Forecast:    <code>7.95</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.204</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              SLA risk: <code>medium</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -562,118 +562,38 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>38d5673e-177d-45bd-a6cb-9a3e17f1d44a</code></small>
+              <small><code>c54a8b04-1a0a-41af-a97f-f5e5e9176873</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 13</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>13.23</code><br>
-              Forecast:    <code>12.52</code><br>
-              Warm containers: <code>9</code><br>
-              Energy proxy: <code>7.200</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>1a225fd4-e576-4cc9-a774-b89b7d2632f8</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 14</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>9.43</code><br>
-              Forecast:    <code>8.60</code><br>
-              Warm containers: <code>9</code><br>
-              Energy proxy: <code>7.200</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>8c25e5b0-b33d-4aa3-a172-6a12d665e8f0</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 15</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 164 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>49.09</code><br>
-              Forecast:    <code>46.94</code><br>
-              Warm containers: <code>10</code><br>
-              Energy proxy: <code>8.000</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>8.94</code><br>
+              Forecast:    <code>8.42</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.264</code><br>
+              Cold-start proxy: <code>0.059</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -682,87 +602,167 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>93544984-5d02-4bc5-9774-04af603e9bc7</code></small>
+              <small><code>be46c34b-465a-4a4e-ba5b-ee9fb668639d</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 14</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>6.66</code><br>
+              Forecast:    <code>6.25</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.191</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>a5f4a9a2-cc33-49d9-bee5-779726bac1b3</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 15</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>8.91</code><br>
+              Forecast:    <code>9.15</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.196</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>a61141bb-4638-4274-9d4a-6e65f448a3a5</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 16</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 184 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>62.18</code><br>
-              Forecast:    <code>59.62</code><br>
-              Warm containers: <code>10</code><br>
-              Energy proxy: <code>8.000</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>10.22</code><br>
+              Forecast:    <code>10.17</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.267</code><br>
+              Cold-start proxy: <code>0.072</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>aa14b5c7-2168-473a-916a-c694bfdc925d</code></small>
+              <small><code>62240b3a-1d35-4d94-9501-36d2864670c5</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 17</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>42.55</code><br>
-              Forecast:    <code>43.93</code><br>
-              Warm containers: <code>10</code><br>
-              Energy proxy: <code>8.000</code><br>
+              Actual load: <code>8.26</code><br>
+              Forecast:    <code>8.34</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.178</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              SLA risk: <code>medium</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>6b990025-82d5-4292-92e9-4fa1ff457644</code></small>
+              <small><code>4b700ace-e6f4-458a-a5d5-20217e9952f3</code></small>
             </div>
           </div>
         </div>
@@ -770,18 +770,18 @@
           <div class="card-header">
             <span class="step-badge">Step 18</span>
             <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 1476 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>73.11</code><br>
-              Forecast:    <code>73.94</code><br>
-              Warm containers: <code>11</code><br>
-              Energy proxy: <code>8.800</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>79.83</code><br>
+              Forecast:    <code>83.21</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.900</code><br>
+              Cold-start proxy: <code>0.630</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
@@ -802,7 +802,7 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>d72db144-ce0b-4879-bad1-98a9c2222026</code></small>
+              <small><code>472d15eb-179f-47af-bdf3-cf08bdcb3d93</code></small>
             </div>
           </div>
         </div>
@@ -810,24 +810,24 @@
           <div class="card-header">
             <span class="step-badge">Step 19</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 1356 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>65.27</code><br>
-              Forecast:    <code>68.97</code><br>
-              Warm containers: <code>11</code><br>
-              Energy proxy: <code>8.800</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>73.95</code><br>
+              Forecast:    <code>75.54</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.900</code><br>
+              Cold-start proxy: <code>0.594</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -835,79 +835,39 @@
               Input: <code>SCALE_OUT</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>347e75a8-ee5f-4e01-bcee-73eab5c04e61</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 20</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>70.32</code><br>
-              Forecast:    <code>72.63</code><br>
-              Warm containers: <code>11</code><br>
-              Energy proxy: <code>8.800</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>f7e0c00f-fe29-43a8-bbb2-8b33f57cc597</code></small>
+              <small><code>5d32fcb7-fd07-4308-b565-2aa555aad2b2</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #77dd77;">
           <div class="card-header">
-            <span class="step-badge">Step 21</span>
+            <span class="step-badge">Step 20</span>
             <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 849 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>54.18</code><br>
-              Forecast:    <code>53.17</code><br>
-              Warm containers: <code>12</code><br>
-              Energy proxy: <code>9.600</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>77.74</code><br>
+              Forecast:    <code>78.41</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.500</code><br>
+              Cold-start proxy: <code>0.355</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -922,32 +882,32 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>aed957ee-7de8-4bee-a39d-797c31866d76</code></small>
+              <small><code>906fc4a3-48c3-461b-8554-27fcb9658428</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 22</span>
+            <span class="step-badge">Step 21</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 541 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>78.83</code><br>
-              Forecast:    <code>83.78</code><br>
-              Warm containers: <code>12</code><br>
-              Energy proxy: <code>9.600</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>65.64</code><br>
+              Forecast:    <code>66.26</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.500</code><br>
+              Cold-start proxy: <code>0.226</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -955,14 +915,54 @@
               Input: <code>SCALE_OUT</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>f7ceda99-87b5-41d9-9434-af6d09aa3c91</code></small>
+              <small><code>4b2676e6-1318-4cb8-a0c6-54db7dff946d</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #77dd77;">
+          <div class="card-header">
+            <span class="step-badge">Step 22</span>
+            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
+            <span class="sla-badge">❌ Latency: 492 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>84.12</code><br>
+              Forecast:    <code>81.48</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
+              Cold-start proxy: <code>0.186</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_OUT</code>
+              (conf=0.85)<br>
+              SLA risk: <code>high</code><br>
+              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_OUT</code><br>
+              Approved: <code>SCALE_OUT</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>25048874-0f38-41ca-aa69-f9a05f898c5d</code></small>
             </div>
           </div>
         </div>
@@ -970,24 +970,24 @@
           <div class="card-header">
             <span class="step-badge">Step 23</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 387 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>75.72</code><br>
-              Forecast:    <code>70.68</code><br>
-              Warm containers: <code>12</code><br>
-              Energy proxy: <code>9.600</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>81.79</code><br>
+              Forecast:    <code>75.65</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
+              Cold-start proxy: <code>0.142</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -995,14 +995,14 @@
               Input: <code>SCALE_OUT</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>f3deeabf-aebe-4fc8-b5bc-8c5385ea75d9</code></small>
+              <small><code>7ce37de3-c129-4130-bd39-92f3b1299ea4</code></small>
             </div>
           </div>
         </div>
@@ -1010,24 +1010,24 @@
           <div class="card-header">
             <span class="step-badge">Step 24</span>
             <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>71.14</code><br>
-              Forecast:    <code>64.34</code><br>
-              Warm containers: <code>13</code><br>
-              Energy proxy: <code>10.400</code><br>
+              Actual load: <code>78.35</code><br>
+              Forecast:    <code>77.56</code><br>
+              Warm containers: <code>9</code><br>
+              Energy proxy: <code>8.700</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -1042,7 +1042,7 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>6c288e60-e75f-4c77-9a06-9d6432a95d07</code></small>
+              <small><code>0c7cd1e5-b3e6-410a-89a5-0d08800a7b0c</code></small>
             </div>
           </div>
         </div>
@@ -1050,110 +1050,70 @@
           <div class="card-header">
             <span class="step-badge">Step 25</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>47.79</code><br>
-              Forecast:    <code>43.87</code><br>
-              Warm containers: <code>13</code><br>
-              Energy proxy: <code>10.400</code><br>
+              Actual load: <code>60.84</code><br>
+              Forecast:    <code>58.06</code><br>
+              Warm containers: <code>9</code><br>
+              Energy proxy: <code>8.700</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>40f6648e-7c1a-4082-ac6b-5045a7db1873</code></small>
+              <small><code>9a013968-82fd-4112-aa14-d16dd10e000c</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #ffb347;">
           <div class="card-header">
             <span class="step-badge">Step 26</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>58.67</code><br>
-              Forecast:    <code>61.28</code><br>
-              Warm containers: <code>13</code><br>
-              Energy proxy: <code>10.400</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>63f4829e-a57d-48fb-9a80-84eeaa642c41</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 27</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>41.75</code><br>
-              Forecast:    <code>41.43</code><br>
-              Warm containers: <code>14</code><br>
-              Energy proxy: <code>11.200</code><br>
+              Actual load: <code>69.00</code><br>
+              Forecast:    <code>67.99</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -1162,47 +1122,87 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>6b0cfccf-1285-4795-b5d8-e27db2391d8d</code></small>
+              <small><code>b2d72017-9991-41b5-bfe3-37f26370103f</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 28</span>
+            <span class="step-badge">Step 27</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>46.17</code><br>
-              Forecast:    <code>43.04</code><br>
-              Warm containers: <code>14</code><br>
-              Energy proxy: <code>11.200</code><br>
+              Actual load: <code>10.22</code><br>
+              Forecast:    <code>10.80</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>6.067</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>461bba46-be45-4e94-86ad-3cef8b117eb0</code></small>
+              <small><code>a80191b3-093d-42ce-aa48-defa83f575d3</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ffb347;">
+          <div class="card-header">
+            <span class="step-badge">Step 28</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>10.77</code><br>
+              Forecast:    <code>10.31</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>4.481</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>b9acb930-86b8-4467-8742-9247ff6e6184</code></small>
             </div>
           </div>
         </div>
@@ -1210,70 +1210,70 @@
           <div class="card-header">
             <span class="step-badge">Step 29</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>67.32</code><br>
-              Forecast:    <code>67.34</code><br>
-              Warm containers: <code>14</code><br>
-              Energy proxy: <code>11.200</code><br>
+              Actual load: <code>13.42</code><br>
+              Forecast:    <code>12.47</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>4.541</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>ab343662-e804-400a-a869-43a31f279857</code></small>
+              <small><code>d803cea1-54cd-4717-86ae-c8dcee43fcdb</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #fdfd96;">
           <div class="card-header">
             <span class="step-badge">Step 30</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#fdfd96;">PREWARM</span>
+            <span class="sla-badge">✅ Latency: 172 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>31.17</code><br>
-              Forecast:    <code>29.00</code><br>
-              Warm containers: <code>15</code><br>
-              Energy proxy: <code>12.000</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>59.90</code><br>
+              Forecast:    <code>57.80</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.300</code><br>
+              Cold-start proxy: <code>0.049</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>PREWARM</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast slightly above capacity; pre-warming.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>PREWARM</code><br>
+              Approved: <code>PREWARM</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -1282,112 +1282,72 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>a613a0da-55f7-4cab-8dd5-d9d2b205280f</code></small>
+              <small><code>e38b95f2-7a3f-49df-82eb-f72cd96c9e9d</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
             <span class="step-badge">Step 31</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 192 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>34.51</code><br>
-              Forecast:    <code>35.87</code><br>
-              Warm containers: <code>15</code><br>
-              Energy proxy: <code>12.000</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>64.35</code><br>
+              Forecast:    <code>62.23</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.300</code><br>
+              Cold-start proxy: <code>0.059</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              SLA risk: <code>medium</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>38b5d4af-af6b-427f-a7c0-8fef7b4687a2</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 32</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>24.89</code><br>
-              Forecast:    <code>24.62</code><br>
-              Warm containers: <code>15</code><br>
-              Energy proxy: <code>12.000</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>2e9eea6d-b33b-4a46-a5ce-b56e9c342823</code></small>
+              <small><code>c221e398-944d-4c1b-9909-b4573f18826d</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #77dd77;">
           <div class="card-header">
-            <span class="step-badge">Step 33</span>
+            <span class="step-badge">Step 32</span>
             <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>25.56</code><br>
-              Forecast:    <code>24.95</code><br>
-              Warm containers: <code>16</code><br>
-              Energy proxy: <code>12.800</code><br>
+              Actual load: <code>51.52</code><br>
+              Forecast:    <code>52.85</code><br>
+              Warm containers: <code>8</code><br>
+              Energy proxy: <code>7.767</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>medium</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -1402,47 +1362,87 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>7ecafba8-5c56-4d8b-b1ac-8375026b6326</code></small>
+              <small><code>02f55729-4405-4655-b435-cb14d5f86762</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 34</span>
+            <span class="step-badge">Step 33</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>27.04</code><br>
-              Forecast:    <code>25.97</code><br>
-              Warm containers: <code>16</code><br>
-              Energy proxy: <code>12.800</code><br>
+              Actual load: <code>52.41</code><br>
+              Forecast:    <code>52.89</code><br>
+              Warm containers: <code>8</code><br>
+              Energy proxy: <code>7.777</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>TERMINATE_IDLE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>TERMINATE_IDLE</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>5c0c9449-f64f-48f5-840b-94b83995d3bd</code></small>
+              <small><code>bd4cb9cb-9382-4248-8688-39fec902722b</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ffb347;">
+          <div class="card-header">
+            <span class="step-badge">Step 34</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>54.39</code><br>
+              Forecast:    <code>56.86</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.270</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>767d668c-d519-4370-8cee-99703846fd79</code></small>
             </div>
           </div>
         </div>
@@ -1450,70 +1450,30 @@
           <div class="card-header">
             <span class="step-badge">Step 35</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>22.84</code><br>
-              Forecast:    <code>23.44</code><br>
-              Warm containers: <code>16</code><br>
-              Energy proxy: <code>12.800</code><br>
+              Actual load: <code>48.79</code><br>
+              Forecast:    <code>50.07</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.161</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>48c1295b-7405-47f9-9999-7ec9305f9da9</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 36</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>21.95</code><br>
-              Forecast:    <code>21.34</code><br>
-              Warm containers: <code>17</code><br>
-              Energy proxy: <code>13.600</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -1522,7 +1482,47 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>23d7b070-f760-46fa-85fd-ef2f7d71c18f</code></small>
+              <small><code>a39080a8-30c4-4616-9dd6-8a2eb7374b35</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 36</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>47.60</code><br>
+              Forecast:    <code>46.89</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.292</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>db758c69-3c10-426b-9a11-49d1d347f9a1</code></small>
             </div>
           </div>
         </div>
@@ -1530,230 +1530,150 @@
           <div class="card-header">
             <span class="step-badge">Step 37</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 191 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>27.14</code><br>
-              Forecast:    <code>24.90</code><br>
-              Warm containers: <code>17</code><br>
-              Energy proxy: <code>13.600</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>54.51</code><br>
+              Forecast:    <code>57.25</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.423</code><br>
+              Cold-start proxy: <code>0.061</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>PREWARM</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast slightly above capacity; pre-warming.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>PREWARM</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>3b4f678d-e809-4686-ab07-c8ce41f80b7a</code></small>
+              <small><code>5cc6161e-92d3-49fd-b4ab-b1a260f0f8c4</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #77dd77;">
           <div class="card-header">
             <span class="step-badge">Step 38</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>23.40</code><br>
-              Forecast:    <code>21.62</code><br>
-              Warm containers: <code>17</code><br>
-              Energy proxy: <code>13.600</code><br>
+              Actual load: <code>49.54</code><br>
+              Forecast:    <code>46.90</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>6.912</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>medium</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
               Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Approved: <code>SCALE_OUT</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>58c03510-f9c0-4c61-a350-96c74fa2d2fa</code></small>
+              <small><code>c0de4de5-83c2-43ac-b646-cd62b7434f0d</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
             <span class="step-badge">Step 39</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            
+            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>30.05</code><br>
-              Forecast:    <code>32.82</code><br>
-              Warm containers: <code>18</code><br>
-              Energy proxy: <code>14.400</code><br>
+              Actual load: <code>58.40</code><br>
+              Forecast:    <code>53.94</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
-              Rule: <code>PASS</code><br>
-              <small>All safety rules passed</small>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>1c56bf83-0881-47f9-9a06-100767cfeb47</code></small>
+              <small><code>0faaa32a-416a-4527-b863-96290b2ca105</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #ff6961;">
           <div class="card-header">
             <span class="step-badge">Step 40</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>26.56</code><br>
-              Forecast:    <code>28.73</code><br>
-              Warm containers: <code>18</code><br>
-              Energy proxy: <code>14.400</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>ad2c52d4-1204-4d5c-a46e-acc070c54f74</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 41</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>32.49</code><br>
-              Forecast:    <code>33.79</code><br>
-              Warm containers: <code>18</code><br>
-              Energy proxy: <code>14.400</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>e14a73e4-0461-4bf2-901c-488d93398881</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 42</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>30.50</code><br>
-              Forecast:    <code>29.08</code><br>
-              Warm containers: <code>19</code><br>
-              Energy proxy: <code>15.200</code><br>
+              Actual load: <code>53.74</code><br>
+              Forecast:    <code>50.22</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.259</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -1762,47 +1682,127 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>366fc0f5-2dd9-4ed6-abcf-84d0e3a2d58b</code></small>
+              <small><code>018a40c6-015e-415e-a8ed-0ce38f932193</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #b39eb5;">
           <div class="card-header">
-            <span class="step-badge">Step 43</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="step-badge">Step 41</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 151 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>24.69</code><br>
-              Forecast:    <code>27.00</code><br>
-              Warm containers: <code>19</code><br>
-              Energy proxy: <code>15.200</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>61.65</code><br>
+              Forecast:    <code>63.85</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.300</code><br>
+              Cold-start proxy: <code>0.040</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>REUSE</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>b04fbd1b-e9ed-4aee-9dcc-cc1382b0d7a6</code></small>
+              <small><code>d224a978-a099-4ef1-aa66-bca9d4e51f27</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 42</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>59.01</code><br>
+              Forecast:    <code>58.65</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.300</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>0ccd3772-28ee-44f6-b20f-30dd8261cc48</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 43</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 131 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>51.25</code><br>
+              Forecast:    <code>48.47</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.386</code><br>
+              Cold-start proxy: <code>0.031</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>6029794e-abe8-40f0-8698-a20a753e1882</code></small>
             </div>
           </div>
         </div>
@@ -1810,39 +1810,39 @@
           <div class="card-header">
             <span class="step-badge">Step 44</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">❌ Latency: 463 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>32.48</code><br>
-              Forecast:    <code>34.29</code><br>
-              Warm containers: <code>19</code><br>
-              Energy proxy: <code>15.200</code><br>
-              Cold-start proxy: <code>0.000</code>
+              Actual load: <code>61.65</code><br>
+              Forecast:    <code>61.66</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.500</code><br>
+              Cold-start proxy: <code>0.191</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>PREWARM</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Forecast slightly above capacity; pre-warming.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>PREWARM</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>b6f986be-8ed7-45a2-a69c-e7d2918e50e9</code></small>
+              <small><code>12838822-fcb2-4a61-ba85-7abfb5df11c5</code></small>
             </div>
           </div>
         </div>
@@ -1850,24 +1850,24 @@
           <div class="card-header">
             <span class="step-badge">Step 45</span>
             <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>16.05</code><br>
-              Forecast:    <code>16.74</code><br>
-              Warm containers: <code>20</code><br>
-              Energy proxy: <code>16.000</code><br>
+              Actual load: <code>60.00</code><br>
+              Forecast:    <code>56.66</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
               Suggested: <code>SCALE_OUT</code>
               (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
+              SLA risk: <code>high</code><br>
               Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
             </div>
             <div class="col">
@@ -1882,7 +1882,7 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>a2357629-eef2-4c5c-8217-eaad8b7fe3ff</code></small>
+              <small><code>fd59514e-bf88-4a80-b03c-567630c13d77</code></small>
             </div>
           </div>
         </div>
@@ -1890,110 +1890,70 @@
           <div class="card-header">
             <span class="step-badge">Step 46</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>11.87</code><br>
-              Forecast:    <code>11.75</code><br>
-              Warm containers: <code>20</code><br>
-              Energy proxy: <code>16.000</code><br>
+              Actual load: <code>56.07</code><br>
+              Forecast:    <code>57.83</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>d98bad08-7da1-4e32-9e37-005d9b2504fd</code></small>
+              <small><code>e90258cf-ca2a-4c31-9383-8b945d393e64</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
+        <div class="card" style="border-left: 6px solid #ff6961;">
           <div class="card-header">
             <span class="step-badge">Step 47</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>10.88</code><br>
-              Forecast:    <code>10.39</code><br>
-              Warm containers: <code>20</code><br>
-              Energy proxy: <code>16.000</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>5cbc95b8-32fc-40d3-ae24-f3fee5f1183d</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 48</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>14.82</code><br>
-              Forecast:    <code>13.63</code><br>
-              Warm containers: <code>21</code><br>
-              Energy proxy: <code>16.800</code><br>
+              Actual load: <code>52.14</code><br>
+              Forecast:    <code>51.69</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.206</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -2002,47 +1962,87 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>4ea54ede-fd61-40b1-8051-d3461f1ad9f0</code></small>
+              <small><code>210d5317-54c5-4be9-89ae-ff5fbd791db2</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 49</span>
+            <span class="step-badge">Step 48</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>9.40</code><br>
-              Forecast:    <code>10.15</code><br>
-              Warm containers: <code>21</code><br>
-              Energy proxy: <code>16.800</code><br>
+              Actual load: <code>48.21</code><br>
+              Forecast:    <code>47.30</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.133</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>SCALE_IN</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>SCALE_IN</code><br>
               Approved: <code>NO_OP</code><br>
               Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>1595b1cb-e4bc-4786-8520-2c34c4ffa33a</code></small>
+              <small><code>f024723e-3bdd-42fa-a5d9-e7b6c597a21a</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 49</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>44.29</code><br>
+              Forecast:    <code>42.88</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.224</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>735c22f4-f3fa-4b72-b7e1-313bafc98cb2</code></small>
             </div>
           </div>
         </div>
@@ -2050,70 +2050,30 @@
           <div class="card-header">
             <span class="step-badge">Step 50</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>10.00</code><br>
-              Forecast:    <code>9.91</code><br>
-              Warm containers: <code>21</code><br>
-              Energy proxy: <code>16.800</code><br>
+              Actual load: <code>40.36</code><br>
+              Forecast:    <code>41.20</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.143</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>cf6c44f7-f34a-4b10-b6f2-665cb9c64b85</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 51</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>8.07</code><br>
-              Forecast:    <code>7.59</code><br>
-              Warm containers: <code>22</code><br>
-              Energy proxy: <code>17.600</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -2122,7 +2082,47 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>4e02bd77-ff45-433b-b483-e75f54987ccd</code></small>
+              <small><code>f6ca768e-917c-49e9-b5fb-192ce8b60403</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 51</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>36.43</code><br>
+              Forecast:    <code>35.62</code><br>
+              Warm containers: <code>4</code><br>
+              Energy proxy: <code>4.266</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>4d01ca4a-8e09-4c5b-a233-816a655ffd80</code></small>
             </div>
           </div>
         </div>
@@ -2130,110 +2130,30 @@
           <div class="card-header">
             <span class="step-badge">Step 52</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>15.87</code><br>
-              Forecast:    <code>15.25</code><br>
-              Warm containers: <code>22</code><br>
-              Energy proxy: <code>17.600</code><br>
+              Actual load: <code>32.50</code><br>
+              Forecast:    <code>30.36</code><br>
+              Warm containers: <code>4</code><br>
+              Energy proxy: <code>4.107</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>d1a822b8-7c37-49b0-8b47-69218ae863e1</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #aec6cf;">
-          <div class="card-header">
-            <span class="step-badge">Step 53</span>
-            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>14.65</code><br>
-              Forecast:    <code>14.88</code><br>
-              Warm containers: <code>22</code><br>
-              Energy proxy: <code>17.600</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
-            </div>
-            <div class="col">
-              <b>🎯 PPO Policy</b><br>
-              Action: <code>N/A</code>
-              (int=-1)<br>
-              <b>🔑 Correlation ID</b><br>
-              <small><code>3b5996a9-7c39-4bd2-b3cb-dc0201d29c2a</code></small>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
-          <div class="card-header">
-            <span class="step-badge">Step 54</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            
-            
-          </div>
-          <div class="card-body">
-            <div class="col">
-              <b>📊 Workload</b><br>
-              Actual load: <code>15.05</code><br>
-              Forecast:    <code>14.08</code><br>
-              Warm containers: <code>23</code><br>
-              Energy proxy: <code>18.400</code><br>
-              Cold-start proxy: <code>0.000</code>
-            </div>
-            <div class="col">
-              <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
-              (conf=0.85)<br>
-              SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
-            </div>
-            <div class="col">
-              <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
-              Approved: <code>SCALE_OUT</code><br>
               Rule: <code>PASS</code><br>
               <small>All safety rules passed</small>
             </div>
@@ -2242,7 +2162,87 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>d0b02b5a-988a-47ea-866a-7e2c9b6878a7</code></small>
+              <small><code>d8d59687-21ca-4a81-9b07-e02ce4b78ffc</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 53</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>28.57</code><br>
+              Forecast:    <code>26.83</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.257</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>833eb65a-d4c9-4695-9a2b-20e17ffb4221</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 54</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>24.64</code><br>
+              Forecast:    <code>26.46</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.164</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>0c052c42-368e-4bb6-a6f6-1703bf9c68ea</code></small>
             </div>
           </div>
         </div>
@@ -2250,98 +2250,258 @@
           <div class="card-header">
             <span class="step-badge">Step 55</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>15.81</code><br>
-              Forecast:    <code>16.93</code><br>
-              Warm containers: <code>23</code><br>
-              Energy proxy: <code>18.400</code><br>
+              Actual load: <code>20.71</code><br>
+              Forecast:    <code>22.07</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.070</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>2f78d70c-e34f-4e02-85b5-00fe5ac70b03</code></small>
+              <small><code>1badecbc-f130-49d0-a0d1-08bbdead2a88</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 56</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>16.79</code><br>
+              Forecast:    <code>17.32</code><br>
+              Warm containers: <code>2</code><br>
+              Energy proxy: <code>2.193</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>75244eff-60bd-4b74-b556-e27051bd9e76</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 56</span>
+            <span class="step-badge">Step 57</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
-            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>12.59</code><br>
-              Forecast:    <code>13.24</code><br>
-              Warm containers: <code>23</code><br>
-              Energy proxy: <code>18.400</code><br>
+              Actual load: <code>12.86</code><br>
+              Forecast:    <code>12.38</code><br>
+              Warm containers: <code>2</code><br>
+              Energy proxy: <code>2.165</code><br>
               Cold-start proxy: <code>0.000</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
-              Suggested: <code>SCALE_OUT</code>
+              Suggested: <code>NO_OP</code>
               (conf=0.85)<br>
               SLA risk: <code>low</code><br>
-              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+              Rationale: <i>No action needed.</i>
             </div>
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
-              Input: <code>SCALE_OUT</code><br>
+              Input: <code>NO_OP</code><br>
               Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>17d534f0-d196-4feb-8281-00fbc94c6c2f</code></small>
+              <small><code>383adfa5-5164-49c1-9863-e3b3fe7aab6e</code></small>
             </div>
           </div>
         </div>
-        <div class="card" style="border-left: 6px solid #77dd77;">
+        <div class="card" style="border-left: 6px solid #ff6961;">
           <div class="card-header">
-            <span class="step-badge">Step 57</span>
-            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="step-badge">Step 58</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>13.69</code><br>
-              Forecast:    <code>14.29</code><br>
-              Warm containers: <code>24</code><br>
-              Energy proxy: <code>19.200</code><br>
+              Actual load: <code>8.93</code><br>
+              Forecast:    <code>9.60</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.197</code><br>
               Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>5e7590a5-f1c5-4ca8-9580-f611f7abfd23</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 59</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>5.00</code><br>
+              Forecast:    <code>5.22</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.170</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>8c192c76-ce10-4ef0-a960-28eae963dea9</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 60</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>10.00</code><br>
+              Forecast:    <code>10.35</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.193</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>f9a82956-5bd6-45da-9795-f5dea9efb080</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #77dd77;">
+          <div class="card-header">
+            <span class="step-badge">Step 61</span>
+            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
+            <span class="sla-badge">❌ Latency: 965 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>55.00</code><br>
+              Forecast:    <code>54.55</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>3.851</code><br>
+              Cold-start proxy: <code>0.450</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
@@ -2362,26 +2522,66 @@
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>f85eff22-42f0-4ba5-bb9d-df924482a591</code></small>
+              <small><code>9d262d81-8f1c-485f-928b-c75ab0819298</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 58</span>
+            <span class="step-badge">Step 62</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>9.40</code><br>
-              Forecast:    <code>9.27</code><br>
-              Warm containers: <code>24</code><br>
-              Energy proxy: <code>19.200</code><br>
+              Actual load: <code>12.00</code><br>
+              Forecast:    <code>11.56</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>2.901</code><br>
               Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_OUT</code>
+              (conf=0.85)<br>
+              SLA risk: <code>high</code><br>
+              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_OUT</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>c23a809b-44ca-4789-89a1-5ce684f3315e</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #77dd77;">
+          <div class="card-header">
+            <span class="step-badge">Step 63</span>
+            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
+            <span class="sla-badge">❌ Latency: 574 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>65.00</code><br>
+              Forecast:    <code>60.80</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.500</code><br>
+              Cold-start proxy: <code>0.241</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
@@ -2393,35 +2593,75 @@
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
               Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 1/2 steps elapsed</small>
+              Approved: <code>SCALE_OUT</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>a8957ef1-77bc-402d-a570-414d05a72c1c</code></small>
+              <small><code>627b89fc-c3ca-4b02-8562-4b15d9dc58a0</code></small>
             </div>
           </div>
         </div>
         <div class="card" style="border-left: 6px solid #aec6cf;">
           <div class="card-header">
-            <span class="step-badge">Step 59</span>
+            <span class="step-badge">Step 64</span>
             <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
-            <span class="sla-badge">✅ Latency: 70 ms / SLA 300 ms</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
             <span class='warn-badge'>⚠️ OVERRIDDEN</span>
             
           </div>
           <div class="card-body">
             <div class="col">
               <b>📊 Workload</b><br>
-              Actual load: <code>9.15</code><br>
-              Forecast:    <code>9.38</code><br>
-              Warm containers: <code>24</code><br>
-              Energy proxy: <code>19.200</code><br>
+              Actual load: <code>15.00</code><br>
+              Forecast:    <code>15.97</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>4.587</code><br>
               Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_OUT</code>
+              (conf=0.85)<br>
+              SLA risk: <code>high</code><br>
+              Rationale: <i>Forecast or latency near/above SLA; scaling out.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_OUT</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>5a30eca7-76b4-413a-862e-bcce1a906d8b</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #77dd77;">
+          <div class="card-header">
+            <span class="step-badge">Step 65</span>
+            <span class="action-badge" style="background:#77dd77;">SCALE_OUT</span>
+            <span class="sla-badge">✅ Latency: 106 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>70.00</code><br>
+              Forecast:    <code>69.50</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>7.100</code><br>
+              Cold-start proxy: <code>0.017</code>
             </div>
             <div class="col">
               <b>🤖 Planner (local_rules)</b><br>
@@ -2433,16 +2673,376 @@
             <div class="col">
               <b>🛡️ Safety Shield</b><br>
               Input: <code>SCALE_OUT</code><br>
-              Approved: <code>NO_OP</code><br>
-              Rule: <code>COOLDOWN</code><br>
-              <small>Scale-op cooldown: 2/2 steps elapsed</small>
+              Approved: <code>SCALE_OUT</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
             </div>
             <div class="col">
               <b>🎯 PPO Policy</b><br>
               Action: <code>N/A</code>
               (int=-1)<br>
               <b>🔑 Correlation ID</b><br>
-              <small><code>6c60bd6f-bcc9-4ae4-93b5-14cb980488ca</code></small>
+              <small><code>0520c3a3-989f-46ab-82aa-2707e1ff28cc</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #aec6cf;">
+          <div class="card-header">
+            <span class="step-badge">Step 66</span>
+            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>12.00</code><br>
+              Forecast:    <code>11.43</code><br>
+              Warm containers: <code>7</code><br>
+              Energy proxy: <code>6.083</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>2b1cca3e-7418-4fd7-929f-cbc40451ed06</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 67</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>60.00</code><br>
+              Forecast:    <code>58.14</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>6.300</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>cb0c9f5b-e5f4-49ff-8fbf-3c6b212dd34a</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #aec6cf;">
+          <div class="card-header">
+            <span class="step-badge">Step 68</span>
+            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>10.00</code><br>
+              Forecast:    <code>10.13</code><br>
+              Warm containers: <code>6</code><br>
+              Energy proxy: <code>5.279</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>09bf49f2-cbbb-4ce3-aea0-28537497aff1</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ff6961;">
+          <div class="card-header">
+            <span class="step-badge">Step 69</span>
+            <span class="action-badge" style="background:#ff6961;">SCALE_IN</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>50.00</code><br>
+              Forecast:    <code>47.41</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.343</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>SCALE_IN</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>a74dac49-83f2-4e01-8b76-8ecfc02af4ac</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #aec6cf;">
+          <div class="card-header">
+            <span class="step-badge">Step 70</span>
+            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>12.00</code><br>
+              Forecast:    <code>12.68</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>4.452</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>a23f800f-9983-46b2-8ccd-62029f4b3c67</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #b39eb5;">
+          <div class="card-header">
+            <span class="step-badge">Step 71</span>
+            <span class="action-badge" style="background:#b39eb5;">REUSE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>45.00</code><br>
+              Forecast:    <code>46.86</code><br>
+              Warm containers: <code>5</code><br>
+              Energy proxy: <code>5.199</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>REUSE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Forecast near current capacity; reusing.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>REUSE</code><br>
+              Approved: <code>REUSE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>bb773d29-39ec-44fa-a798-03e4718ca782</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ffb347;">
+          <div class="card-header">
+            <span class="step-badge">Step 72</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>10.00</code><br>
+              Forecast:    <code>10.35</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>2.819</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>25b83398-46c6-40a8-b787-d8098fcb1942</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #aec6cf;">
+          <div class="card-header">
+            <span class="step-badge">Step 73</span>
+            <span class="action-badge" style="background:#aec6cf;">NO_OP</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            <span class='warn-badge'>⚠️ OVERRIDDEN</span>
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>15.00</code><br>
+              Forecast:    <code>14.84</code><br>
+              Warm containers: <code>3</code><br>
+              Energy proxy: <code>2.979</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>SCALE_IN</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Mild over-provisioning; scaling in.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>SCALE_IN</code><br>
+              Approved: <code>NO_OP</code><br>
+              Rule: <code>COOLDOWN</code><br>
+              <small>Scale-op cooldown: 1/1 steps elapsed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>a52ea94b-5068-4988-8905-a3f347988000</code></small>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left: 6px solid #ffb347;">
+          <div class="card-header">
+            <span class="step-badge">Step 74</span>
+            <span class="action-badge" style="background:#ffb347;">TERMINATE_IDLE</span>
+            <span class="sla-badge">✅ Latency: 70 ms / SLA 200 ms</span>
+            
+            
+          </div>
+          <div class="card-body">
+            <div class="col">
+              <b>📊 Workload</b><br>
+              Actual load: <code>8.00</code><br>
+              Forecast:    <code>8.16</code><br>
+              Warm containers: <code>1</code><br>
+              Energy proxy: <code>1.210</code><br>
+              Cold-start proxy: <code>0.000</code>
+            </div>
+            <div class="col">
+              <b>🤖 Planner (local_rules)</b><br>
+              Suggested: <code>TERMINATE_IDLE</code>
+              (conf=0.85)<br>
+              SLA risk: <code>low</code><br>
+              Rationale: <i>Significant over-provisioning; terminating idle.</i>
+            </div>
+            <div class="col">
+              <b>🛡️ Safety Shield</b><br>
+              Input: <code>TERMINATE_IDLE</code><br>
+              Approved: <code>TERMINATE_IDLE</code><br>
+              Rule: <code>PASS</code><br>
+              <small>All safety rules passed</small>
+            </div>
+            <div class="col">
+              <b>🎯 PPO Policy</b><br>
+              Action: <code>N/A</code>
+              (int=-1)<br>
+              <b>🔑 Correlation ID</b><br>
+              <small><code>6b8fdc50-8777-40fd-aee1-f319d2b8bd64</code></small>
             </div>
           </div>
         </div>

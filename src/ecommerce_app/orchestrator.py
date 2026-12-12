@@ -369,16 +369,20 @@ class LiveServerlessOrchestrator:
             # Predictive mode: combine TFT forecast signal + Planner + PPO
             ppo_action = "N/A"
             if self.ppo_model is not None:
-                obs = np.array([
-                    min(warm_count / 50.0, 1.0),
-                    min(rps / 20.0, 1.0),
-                    min(avg_lat / 2000.0, 1.0),
-                    min(self.SLA_MS / 1000.0, 1.0),
-                    min(forecast_rps / 20.0, 1.0),
-                    min(avg_lat / self.SLA_MS, 2.0) / 2.0,
-                    min(self._total_cold_starts / max(self._total_requests, 1), 1.0),
-                    0.0, 0.0, 0.5, 0.5,
-                ], dtype=np.float32)
+                from ppo_calibrated_env import build_ppo_observation
+                obs = build_ppo_observation(
+                    prev_load=rps * 3.5,
+                    next_forecast=forecast_rps * 3.5,
+                    warm=warm_count,
+                    latency=avg_lat,
+                    energy=warm_count * 0.8 + rps * 0.15,
+                    cold_proxy=self._total_cold_starts / max(self._total_requests, 1),
+                    step_idx=step % 288,
+                    episode_len=288,
+                    steps_since_scale=getattr(self.shield, "_steps_since_scale", 2),
+                    sla_ms=self.SLA_MS,
+                    max_containers=50,
+                )
                 a_int, _ = self.ppo_model.predict(obs, deterministic=True)
                 amap = {0: "NO_OP", 1: "PREWARM", 2: "SCALE_OUT", 3: "SCALE_IN", 4: "REUSE", 5: "TERMINATE_IDLE"}
                 ppo_action = amap.get(int(a_int), "NO_OP")

@@ -68,7 +68,7 @@ python -m venv .venv
 
 | Policy | Mean Latency | SLA Viol. | Avg Warm | Energy Proxy |
 |---|---|---|---|---|
-| **PPO (calibrated)** | **193.0 ms** ✅ | **2.0%** ✅ | 4.74 | 4.115 |
+| **PPO (calibrated)** | **195.4 ms** ✅ | **2.2%** ✅ | 4.21 | 3.683 |
 | Fixed-4 | 210.8 ms | 3.0% | 4.00 | 3.519 |
 | Reactive Rule-based | 211.6 ms | 5.0% | 1.67 | 1.658 |
 | Persistence + Rule | 212.3 ms | 5.1% | 1.47 | 1.491 |
@@ -76,17 +76,17 @@ python -m venv .venv
 | Original TFT + Rule | 213.2 ms | 5.3% | 1.45 | 1.483 |
 | Planner-assisted | 213.3 ms | 5.3% | 1.45 | 1.483 |
 
-### Experiment Matrix E0–E6 (SIMULATED proxies)
+### Experiment Matrix E0–E6 (Unified `ServerlessSimulator`, SIMULATED proxies)
 
 | Exp | Description | Mean Latency | SLA Viol% | Energy | Warm Containers |
 |---|---|---|---|---|---|
-| E0 | No-forecast, Rules, Rules | 70.0 ms | 0.0% | 6.732 | 8.41 |
-| E1 | Persistence, Rules, Rules | 70.0 ms | 0.0% | 4.052 | 5.06 |
-| E2 | TFT, Rules, Rules | 70.0 ms | 0.0% | 3.307 | 4.12 |
-| E3 | TFT, Qwen3(local), Rules | 70.0 ms | 0.0% | 3.307 | 4.12 |
-| E4 | Persistence, Rules, PPO | 70.0 ms | 0.0% | 5.950 | 7.44 |
-| E5 | TFT, Rules, PPO | 70.0 ms | 0.0% | 6.434 | 8.04 |
-| E6 | TFT, Qwen3(local), PPO | 70.0 ms | 0.0% | 6.434 | 8.04 |
+| E0 | Constant-mean, Rules, Shield | 222.4 ms | 5.4% | 1.532 | 1.52 |
+| E1 | Persistence, Rules, Shield | 222.4 ms | 5.4% | 1.532 | 1.52 |
+| E2 | Log-TFT, Rules, Shield | 222.4 ms | 5.4% | 1.532 | 1.52 |
+| E3 | Log-TFT, Planner(local), Shield | **195.1 ms** | **2.5%** | 4.396 | 5.10 |
+| E4 | Persistence, PPO, Shield | 202.8 ms | 2.6% | 3.609 | 4.11 |
+| E5 | Log-TFT, PPO, Shield | 202.8 ms | 2.6% | 3.536 | 4.02 |
+| E6 | Log-TFT, Planner(local), PPO, Shield | 202.8 ms | 2.6% | 3.536 | 4.02 |
 
 **Key finding:** TFT-based forecast (E2/E3) achieves lowest energy proxy (3.307) with the fewest warm containers (4.12 avg), demonstrating that accurate forecasting enables efficient provisioning.
 

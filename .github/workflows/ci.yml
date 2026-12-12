@@ -26,3 +26,4 @@ jobs:
           python tests/test_executor_adapter.py
           python tests/test_monitoring_feedback.py
           python tests/test_live_ecommerce_and_adapters.py
+          python tests/test_research_validation.py

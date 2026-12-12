@@ -21,6 +21,19 @@ from typing import List, Optional, Any
 
 import numpy as np
 
+from ppo_calibrated_env import build_ppo_observation
+from serverless_simulator import (
+    CAPACITY_PER_CONTAINER,
+    COLD_START_LATENCY_MS,
+    CPU_BASE,
+    CPU_SLOPE,
+    ENERGY_PER_CPU_PCT,
+    ENERGY_PER_WARM,
+    LATENCY_SLOPE_MS,
+    WARM_LATENCY_BASE_MS,
+    ServerlessSimulator,
+)
+
 log = logging.getLogger("decision.engine")
 
 # ── DecisionRecord ─────────────────────────────────────────────────────────────
@@ -139,12 +152,12 @@ class DecisionEngine:
         sla_ms  = state_dict.get("sla_target_ms", 300.0)
 
         user_prompt = "\n".join([
-            f"forecast_invocations={forecast_load * 100:.2f}",
-            f"current_capacity={warm * 10:.1f}",
+            f"forecast_invocations={forecast_load:.2f}",
+            f"current_capacity={warm * CAPACITY_PER_CONTAINER:.1f}",
             f"current_latency_ms={latency:.1f}",
             f"sla_ms={sla_ms:.1f}",
             f"warm_containers={warm}",
-            f"cold_start_rate={state_dict.get('cold_start_proxy', 0.1):.3f}",
+            f"cold_start_rate={state_dict.get('cold_start_proxy', 0.0):.3f}",
             f"capacity_limit=50",
         ])
         planner_result = self.planner.call(self.SYSTEM_PROMPT, user_prompt)
@@ -232,35 +245,43 @@ class DecisionEngine:
         self,
         actual_arr: List[float],
         forecast_arr: List[float],
-        sla_target_ms: float = 300.0,
+        sla_target_ms: float = 200.0,
         initial_containers: int = 4,
     ) -> List[DecisionRecord]:
-        """Run a full trace of N steps through the decision engine."""
+        """Run a full trace of N steps through the decision engine using shared simulator physics."""
         self.shield.reset()
         self.sim.reset()
+        if hasattr(self.sim, "warm"):
+            self.sim.warm = int(initial_containers)
 
         records = []
         warm = initial_containers
-        for step, (actual, forecast) in enumerate(zip(actual_arr, forecast_arr)):
-            # Approximate latency from simulator physics (without stepping it yet)
-            if warm > 0:
-                capacity = warm * (300.0 / self.sim.mean_duration_seconds
-                                   if hasattr(self.sim, 'mean_duration_seconds') else 60.0)
-                overload = max(0.0, actual - capacity)
-                latency = 70.0 + overload * 2.0 + (1500.0 if overload > 0 else 0.0)
-            else:
-                latency = 2000.0
+        prev_latency = 70.0
+        prev_energy = warm * ENERGY_PER_WARM + CPU_BASE * ENERGY_PER_CPU_PCT
+        prev_cold = 0.0
+        steps_since_scale = 2
+        ep_len = len(actual_arr)
 
+        for step, (actual, forecast) in enumerate(zip(actual_arr, forecast_arr)):
             state_dict = {
                 "warm_containers": warm,
-                "latency_ms":      min(latency, 5000.0),
-                "sla_target_ms":   sla_target_ms,
-                "invocation_count": actual,
-                "mean_duration_seconds": getattr(self.sim, 'mean_duration_seconds', 4.97),
-                "cold_start_proxy": 0.1,
+                "latency_ms": prev_latency,
+                "sla_target_ms": sla_target_ms,
+                "energy_proxy": prev_energy,
+                "cold_start_proxy": prev_cold,
+                "forecast_load": float(forecast),
+                "episode_len": ep_len,
+                "steps_since_scale": steps_since_scale,
             }
             record = self.run_one_cycle(state_dict, actual, forecast, step=step)
             warm = record.warm_containers
+            prev_latency = record.latency_ms
+            prev_energy = record.energy_proxy
+            prev_cold = record.cold_start_proxy
+            if record.final_action in ("NO_OP", "REUSE"):
+                steps_since_scale += 1
+            else:
+                steps_since_scale = 0
             records.append(record)
 
         return records
@@ -283,55 +304,48 @@ class DecisionEngine:
     # ── Private helpers ───────────────────────────────────────────────────────
 
     def _build_ppo_obs(self, state_dict, actual, forecast, step) -> np.ndarray:
-        """Build 11-dim observation vector matching ppo_calibrated_env.py."""
-        warm     = state_dict.get("warm_containers", 4)
-        latency  = state_dict.get("latency_ms", 100.0)
-        sla_ms   = state_dict.get("sla_target_ms", 300.0)
-        inv_cnt  = actual
-        mean_dur = state_dict.get("mean_duration_seconds", 4.97)
-
-        concurrency = inv_cnt * mean_dur / 300.0
-        cap_norm    = min(warm / 50.0, 1.0)
-        load_norm   = min(concurrency / 100.0, 1.0)
-        lat_norm    = min(latency / 2000.0, 1.0)
-        sla_norm    = min(sla_ms / 1000.0, 1.0)
-        fcst_norm   = min(forecast * mean_dur / 300.0 / 100.0, 1.0)
-        sla_ratio   = min(latency / max(sla_ms, 1.0), 2.0) / 2.0
-        cold_proxy  = float(state_dict.get("cold_start_proxy", 0.1))
-        # Fixed approximations (no episode state available outside env)
-        time_norm   = 0.5
-        cooldown_n  = 0.5
-
-        return np.array([
-            cap_norm, load_norm, lat_norm, sla_norm, fcst_norm,
-            sla_ratio, cold_proxy, 0.0, 0.0, time_norm, cooldown_n,
-        ], dtype=np.float32)
+        """Build canonical 11-dim observation vector matching ppo_calibrated_env.py."""
+        return build_ppo_observation(
+            prev_load=float(actual),
+            next_forecast=float(forecast),
+            warm=int(state_dict.get("warm_containers", 4)),
+            latency=float(state_dict.get("latency_ms", 70.0)),
+            energy=float(state_dict.get("energy_proxy", 3.5)),
+            cold_proxy=float(state_dict.get("cold_start_proxy", 0.0)),
+            step_idx=int(step),
+            episode_len=int(state_dict.get("episode_len", max(step + 1, 1))),
+            steps_since_scale=int(state_dict.get("steps_since_scale", 2)),
+            sla_ms=float(state_dict.get("sla_target_ms", 200.0)),
+            max_containers=50,
+        )
 
     def _apply_action(self, action: str, actual_load: float, state_dict: dict) -> dict:
-        """Apply action via simulator; return step metrics dict."""
-        warm    = state_dict.get("warm_containers", 4)
-        sla_ms  = state_dict.get("sla_target_ms", 300.0)
-        mean_dur = state_dict.get("mean_duration_seconds", 4.97)
+        """Apply action via ServerlessSimulator (or identical fallback equations for stub)."""
+        forecast_load = float(state_dict.get("forecast_load", actual_load))
+        if hasattr(self.sim, "step"):
+            m = self.sim.step(action, float(actual_load), forecast_load)
+            return {
+                "latency_ms": round(float(m.latency_ms), 2),
+                "energy_proxy": round(float(m.energy_proxy), 4),
+                "sla_violation": bool(m.sla_violation),
+                "warm_containers": int(m.warm_containers),
+                "cold_start_proxy": round(float(m.cold_start_proxy), 4),
+            }
 
-        # Adjust container count
-        delta_map = {"SCALE_OUT": 1, "PREWARM": 1, "SCALE_IN": -1, "TERMINATE_IDLE": -1,
-                     "REUSE": 0, "NO_OP": 0}
-        delta    = delta_map.get(action, 0)
-        new_warm = max(1, min(50, warm + delta))
-
-        # Compute metrics using simulator physics
-        capacity  = new_warm * (300.0 / max(mean_dur, 0.01))
-        concurr   = actual_load * mean_dur / 300.0
-        overload  = max(0.0, concurr - capacity)
-        cold_rate = min(overload / max(concurr, 1.0), 1.0) if concurr > 0 else 0.0
-        latency   = 70.0 + overload * 2.0 + (1500.0 if cold_rate > 0.1 else 0.0)
-        latency   = min(latency, 5000.0)
-        energy    = new_warm * 0.8 + max(0.0, concurr - capacity * 0.5) * 0.1
+        warm = int(state_dict.get("warm_containers", 4))
+        sla_ms = float(state_dict.get("sla_target_ms", 200.0))
+        new_warm = max(1, min(50, warm + ServerlessSimulator.ACTION_DELTAS.get(action, 0)))
+        capacity = new_warm * CAPACITY_PER_CONTAINER
+        overload = max(0.0, float(actual_load) - capacity)
+        cold_rate = min(1.0, overload / max(float(actual_load), 1.0))
+        latency = WARM_LATENCY_BASE_MS + overload * LATENCY_SLOPE_MS + cold_rate * COLD_START_LATENCY_MS
+        cpu = min(100.0, CPU_BASE + float(actual_load) * CPU_SLOPE)
+        energy = new_warm * ENERGY_PER_WARM + cpu * ENERGY_PER_CPU_PCT
 
         return {
-            "latency_ms":      round(latency, 2),
-            "energy_proxy":    round(energy, 4),
-            "sla_violation":   latency > sla_ms,
+            "latency_ms": round(latency, 2),
+            "energy_proxy": round(energy, 4),
+            "sla_violation": latency > sla_ms,
             "warm_containers": new_warm,
             "cold_start_proxy": round(cold_rate, 4),
         }

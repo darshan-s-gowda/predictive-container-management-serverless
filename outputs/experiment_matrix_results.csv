@@ -1,8 +1,8 @@
-experiment_id,description,forecast_type,planner,controller,mean_latency_ms,sla_viol_rate,mean_warm_containers,mean_energy_proxy,n_seeds,n_steps,note
-E0,"No-forecast baseline, Rules, Rules, Simulator",see description,Rules,Rules,70.0,0.0,8.41,6.7318,10,605,SIMULATED PROXY — not real cloud measurement
-E1,"Persistence forecast, Rules, Rules, Simulator",see description,Rules,Rules,70.0,0.0,5.06,4.0518,10,605,SIMULATED PROXY — not real cloud measurement
-E2,"TFT forecast, Rules, Rules, Simulator",see description,Rules,Rules,70.0,0.0,4.12,3.3065,10,605,SIMULATED PROXY — not real cloud measurement
-E3,"TFT forecast, Qwen3(local), Rules, Simulator",see description,Qwen3(local/rule),Rules,70.0,0.0,4.12,3.3065,10,605,SIMULATED PROXY — not real cloud measurement
-E4,"Persistence forecast, Rules, PPO, Simulator",see description,Rules,PPO,70.0,0.0,7.44,5.9505,10,605,SIMULATED PROXY — not real cloud measurement
-E5,"TFT forecast, Rules, PPO, Simulator",see description,Rules,PPO,70.0,0.0,8.04,6.4344,10,605,SIMULATED PROXY — not real cloud measurement
-E6,"TFT forecast, Qwen3(local), PPO, Simulator",see description,Qwen3(local/rule),PPO,70.0,0.0,8.04,6.4344,10,605,SIMULATED PROXY — not real cloud measurement
+experiment_id,description,forecast_provider,planner_provider,controller,mean_latency_ms,std_latency_ms,sla_viol_rate,mean_warm_containers,mean_energy_proxy,std_energy_proxy,cold_start_load_proxy,scaling_actions,shield_overrides,planner_calls,planner_influenced,n_seeds,n_steps,note
+E0,"No-forecast (train mean), Rules, Rules",constant_mean,none,Rules,222.45,1.0,0.054,1.52,1.5325,0.0071,7410.01,76.2,55.8,0,0.0,10,605,SIMULATED PROXY via ServerlessSimulator
+E1,"Persistence, Rules, Rules",persistence,none,Rules,222.45,1.0,0.054,1.52,1.5325,0.0071,7410.01,76.2,55.8,0,0.0,10,605,SIMULATED PROXY via ServerlessSimulator
+E2,"Log-TFT, Rules, Rules",log_tft,none,Rules,222.45,1.0,0.054,1.52,1.5325,0.0071,7410.01,76.2,55.8,0,0.0,10,605,SIMULATED PROXY via ServerlessSimulator
+E3,"Log-TFT, Planner(local_rules), Rules",log_tft,local_rules,Rules,195.13,0.33,0.0254,5.1,4.3963,0.0032,6819.6,201.0,122.8,604,522.6,10,605,SIMULATED PROXY via ServerlessSimulator
+E4,"Persistence, Rules, PPO",persistence,none,PPO,202.84,1.24,0.0256,4.11,3.6093,0.0365,7192.75,20.4,15.8,0,0.0,10,605,SIMULATED PROXY via ServerlessSimulator
+E5,"Log-TFT, Rules, PPO",log_tft,none,PPO,202.84,1.24,0.0256,4.02,3.5359,0.1256,7192.75,19.2,15.3,0,0.0,10,605,SIMULATED PROXY via ServerlessSimulator
+E6,"Log-TFT, Planner(local_rules), PPO",log_tft,local_rules,PPO,202.84,1.24,0.0256,4.02,3.5359,0.1256,7192.75,19.2,15.3,604,0.0,10,605,SIMULATED PROXY via ServerlessSimulator

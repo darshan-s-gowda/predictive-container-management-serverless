@@ -1,0 +1,9 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.4",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "torch_version": "2.14.1+cpu",
+  "cuda_available": false,
+  "device_used": "cpu"
+}

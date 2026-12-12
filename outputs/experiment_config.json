@@ -1,0 +1,27 @@
+{
+  "dataset": "data/azure_serverless_workload.csv",
+  "total_buckets": 4032,
+  "train_buckets": 3427,
+  "holdout_buckets": 605,
+  "bucket_seconds": 300.0,
+  "capacity_per_container": 10,
+  "sla_ms": 200.0,
+  "cold_start_latency_ms": 1500.0,
+  "warm_latency_base_ms": 70.0,
+  "latency_slope_ms": 9.0,
+  "energy_formula": "warm_containers * 0.8 + cpu_pct * 0.015",
+  "eval_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "ppo_timesteps_calibrated": 300000,
+  "ppo_timesteps_energy_aware": 150000
+}

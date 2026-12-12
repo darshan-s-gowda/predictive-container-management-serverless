@@ -511,14 +511,20 @@ class ShopPulseHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"mode": mode})
             return
 
+        if path == "/api/control/prewarm_forecast":
+            expected_rps = float(body.get("expected_rps", 16.0))
+            mode = ORCH.get_telemetry()["mode"]
+            if mode == "predictive":
+                ORCH.notify_upcoming_spike(duration_s=10.0, expected_rps=expected_rps)
+            self._send_json(200, {"mode": mode, "warm_containers": ORCH.get_telemetry()["warm_containers"]})
+            return
+
         if path == "/api/control/burst":
             kind = body.get("kind", "browse")
             n_reqs = 24 if kind == "flash_sale" else 8
             mode = ORCH.get_telemetry()["mode"]
             if kind == "flash_sale" and mode == "predictive":
-                # Forecaster detects upcoming flash sale 1.5s before spike hits!
                 ORCH.notify_upcoming_spike(duration_s=10.0, expected_rps=16.0)
-                time.sleep(1.3)
 
             def one_call(i: int):
                 fn = "checkout" if i % 4 == 0 else ("search" if i % 2 == 0 else "catalog")

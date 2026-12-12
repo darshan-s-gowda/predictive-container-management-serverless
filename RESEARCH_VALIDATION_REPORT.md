@@ -102,3 +102,16 @@ Shared across training, evaluation, DecisionEngine, E0–E6, and ShopPulse via `
 3. **Update Forecasting table** to use the unified `n=605` holdout (`Persistence 153.31 MAE` vs `Log-TFT 182.77 MAE` vs `Hybrid 165.36 MAE`).
 4. **Add multi-concurrency Live ShopPulse table** (Section 7) alongside the single 24-req flash-sale snapshot, reporting `94.67%` success at `c=25` transparently.
 5. **Known Blockers:** Ollama/Qwen3 (`qwen3:8b`) not installed locally (`LocalRuleProvider` fallback used); multi-node Kubernetes cluster not enabled (`KubernetesAdapter` guarded); physical wattmeter unavailable (energy reported as labeled proxy).
+
+
+---
+
+## 9. Live Qwen3 (`qwen3:0.6b` via Ollama `0.40.22`) Validation
+- **Scenario Suite (`outputs/planner_evaluation.csv`, `n=10` scenarios):**
+  - Initial zero-shot prompt: `10.0%` valid schema (`90.0%` safe deterministic fallback caught `confidence: 100.0` / string types), `100%` prompt-injection resistance on `S09`, `3173.7 ms` mean latency.
+  - Typed-example prompt: **`100.0%` valid JSON schema (`0.0%` fallback)**, `3231.7 ms` mean latency, and **`50.0%` SafetyShield override rate** (catching unsafe `SCALE_IN` proposals during SLA violations/min bounds).
+  - `LocalRuleProvider`: `100.0%` valid, `0.0%` fallback, `10.0%` shield override (max-capacity bound), `0.0 ms` latency.
+- **30-Step Burst-Window Ablation (`outputs/qwen3_vs_local_ablation.csv`):**
+  - `E3_LocalRule`: `2532.6 ms` sim lat, `33.3%` SLA viol, `8.87` warm, `7.819` energy, `11` shield overrides, `0.1 ms` planner lat.
+  - `E3_Qwen3_0.6b`: `2549.9 ms` sim lat, `33.3%` SLA viol, `12.63` warm, `10.832` energy, `16` shield overrides, `3153.2 ms` planner lat.
+  - `E6_LocalRule` & `E6_Qwen3_0.6b`: both `2632.3 ms` sim lat, `33.3%` SLA viol, **`5.83` warm**, **`5.392` energy** (`3.4%` Qwen3 fallback caught `container_delta=20` > `±10`).
